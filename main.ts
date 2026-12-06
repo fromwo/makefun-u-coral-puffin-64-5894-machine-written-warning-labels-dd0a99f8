@@ -16,6 +16,9 @@ if (/\r|\n/.test(ENTRY)) {
 if (!ENTRY.trim()) {
   throw new Error("entry must not be only whitespace");
 }
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry must not have leading or trailing whitespace");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
